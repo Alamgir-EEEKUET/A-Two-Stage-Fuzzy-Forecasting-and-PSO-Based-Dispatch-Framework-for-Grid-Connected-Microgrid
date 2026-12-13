@@ -1,0 +1,11 @@
+{
+  "title": "Code and data for \"Restoring Fuzzy Rules in High-Dimensional TSK Forecasting for BESS–V2G Microgrid Energy Management\"",
+  "upload_type": "software",
+  "description": "MATLAB code, data file, result logs and analysis outputs that reproduce all tables and figures of the paper. PV, load and price data from the district-microgrid dataset of Yao et al. (2025); EV columns are synthetic (see README).",
+  "creators": [
+    {"name": "Hossain, Md. Alamgir", "affiliation": "Khulna University of Engineering & Technology"},
+    {"name": "Shahjahan, Md.", "affiliation": "Khulna University of Engineering & Technology"}
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["TSK fuzzy model", "microgrid energy management", "vehicle-to-grid", "particle swarm optimization", "forecasting"]
+}
