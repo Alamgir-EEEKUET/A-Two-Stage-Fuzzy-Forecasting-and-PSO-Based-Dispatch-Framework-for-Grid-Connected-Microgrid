@@ -1,0 +1,3 @@
+Comparison,Days_PSO_lower,N_days,Days_sig_PSO_better,Days_sig_DE_better,Mean_gap_J,AcrossDay_Wilcoxon_p_J,AcrossDay_t_p_J,AcrossDay_Wilcoxon_p_monetary,AcrossDay_t_p_monetary,NFE_PSO,NFE_DE,Polish_gain_PSO,Polish_gain_DE
+"PSO vs DE (dither)",54,55,52,0,0.5907648695,1.203311118e-10,1.096212439e-22,1.203311118e-10,8.983451645e-22,62689.06545,62358.12727,0.008565437758,0.2026822018
+"PSO vs DE (standard)",43,55,30,2,0.1693456497,9.718150872e-07,1.504998075e-08,8.922831172e-07,1.079330277e-08,62689.06545,62367.02909,0.008565437758,0.08390610198

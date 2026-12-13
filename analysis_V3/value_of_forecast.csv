@@ -1,0 +1,5 @@
+Dispatch,ExPost_monetary_mean,ExPost_monetary_std,Regret_vs_oracle_mean,Wilcoxon_p_vs_FCM,Paired_t_p_vs_FCM
+"HTSK-driven S3",44.67596481,9.08750459,0.2630677104,,
+"Persistence-driven S3",44.57761716,9.049717182,0.1647200614,0.001391462659,0.004951397819
+"Ridge-driven S3",44.71231872,9.081652292,0.2994216186,0.05663467487,0.2761213594
+"Oracle S3",44.4128971,9.008071327,0,,

@@ -1,0 +1,6 @@
+Basis,Daily_saving_usd,Simple_payback_years
+"BESS-only (S1-S2), ex post [primary]",0.1573994549,34.81239538
+"BESS-only (S1-S2), ex ante",0.196711421,27.85528175
+"Combined (S1-S3), ex post [attribution caveat]",0.4365558709,12.5515482
+"Combined (S1-S3), ex ante [attribution caveat]",0.6304352029,8.691538844
+"EV/V2G scheduling (S2-S3), ex post [no capital]",0.279156416,

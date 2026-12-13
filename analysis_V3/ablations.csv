@@ -1,0 +1,7 @@
+Quantity,Mean,Std,Days_positive_or_count,Wilcoxon_p,Paired_t_p
+"V2G value: S3a - S3 (monetary, ex ante)",0.4279561867,0.2441934048,54,1.271549645e-10,2.923300873e-18
+"V2G value: S3a - S3 (monetary, ex post)",0.2768454748,0.1949591198,52,5.208398089e-10,1.060485113e-14
+"Smart charging value: S2 - S3a (monetary, ex ante)",0.005767595214,0.02710263065,28,0.5324950373,0.1203581752
+"Repair off - on (repaired monetary, ex ante)",0.1856196717,0.1980069743,48,4.163800246e-08,4.925663406e-09
+"Repair off: runs whose raw schedule violates SoC bounds",0,,550,,
+"Repair off: mean objective J (penalised)",41.47415247,6.584079871,,,

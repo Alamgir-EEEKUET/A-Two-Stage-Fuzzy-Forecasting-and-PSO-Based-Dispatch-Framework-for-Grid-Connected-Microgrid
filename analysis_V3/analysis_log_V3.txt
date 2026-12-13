@@ -1,0 +1,173 @@
+analyze_rerun_results_V3: rerun_results_V3.mat (archive created 05-Nov-2026 08:44:15)
+Demand charge 15.00 $/kW-month -> 0.5000 $/kW-day; BESS capex $2000; BESS 0.714 $/EFC; EV 1.293 $/EFC
+Test days: 55 (2012-11-07 to 2012-12-31)
+
+[1] K_eff at h=1: PV 2, Load 3, Price 2; K* at h=1: 2, 4, 2
+    FFNN best epochs [51 129 39]; LSTM best epochs [27 61 19]
+    Mean validation MSE HTSK / ridge: PV 0.142714 / 0.18814, Load 0.0328488 / 0.0485623, Price 0.00217329 / 0.0025079
+    HTSK lambda at grid edge: 23 of 72 horizons
+    HTSK firing PV   : K_eff [2 3 3 2 3 2 2 3 3 2 2 2 3 3 3 2 2 2 3 3 3 3 3 2] | uniform 1.2% crisp 4.0% entropy 0.793 (means over horizons)
+    HTSK firing Load : K_eff [3 3 4 4 4 4 4 4 4 4 4 3 3 3 4 4 4 4 3 3 3 4 3 3] | uniform 0.3% crisp 0.0% entropy 0.910 (means over horizons)
+    HTSK firing Price: K_eff [2 2 2 4 4 4 4 4 4 5 5 4 4 4 4 4 4 4 4 4 4 4 5 2] | uniform 1.1% crisp 0.0% entropy 0.971 (means over horizons)
+
+[2] Forecast accuracy, all 1312 test windows
+PV     fcm      MAE 0.1265 RMSE 0.2677 nMAE  37.44% SS(B2) +0.0098 n=31488
+PV     fcm_raw  MAE 0.1265 RMSE 0.2677 nMAE  37.44% SS(B2) +0.0098 n=31488
+PV     ffnn     MAE 0.1282 RMSE 0.2446 nMAE  37.94% SS(B2) -0.0036 n=31488
+PV     lstm     MAE 0.1475 RMSE 0.2711 nMAE  43.65% SS(B2) -0.1546 n=31488
+PV     b1       MAE 0.3311 RMSE 0.5793 nMAE  98.02% SS(B2) -1.5925 n=31488
+PV     b2       MAE 0.1277 RMSE 0.2821 nMAE  37.81% SS(B2) +0.0000 n=31488
+PV     ridge    MAE 0.1303 RMSE 0.2585 nMAE  38.57% SS(B2) -0.0200 n=31488
+Load   fcm      MAE 0.1283 RMSE 0.1717 nMAE   3.84% SS(B2) +0.1009 n=31488
+Load   fcm_raw  MAE 0.1283 RMSE 0.1717 nMAE   3.84% SS(B2) +0.1009 n=31488
+Load   ffnn     MAE 0.1421 RMSE 0.1822 nMAE   4.25% SS(B2) +0.0042 n=31488
+Load   lstm     MAE 0.1419 RMSE 0.1794 nMAE   4.24% SS(B2) +0.0055 n=31488
+Load   b1       MAE 0.5338 RMSE 0.6717 nMAE  15.96% SS(B2) -2.7407 n=31488
+Load   b2       MAE 0.1427 RMSE 0.1967 nMAE   4.27% SS(B2) +0.0000 n=31488
+Load   ridge    MAE 0.1245 RMSE 0.1660 nMAE   3.72% SS(B2) +0.1278 n=31488
+Price  fcm      MAE 0.0489 RMSE 0.0712 nMAE  10.13% SS(B2) -0.0790 n=31488
+Price  fcm_raw  MAE 0.0489 RMSE 0.0712 nMAE  10.13% SS(B2) -0.0790 n=31488
+Price  ffnn     MAE 0.0571 RMSE 0.0768 nMAE  11.84% SS(B2) -0.2602 n=31488
+Price  lstm     MAE 0.0777 RMSE 0.1067 nMAE  16.10% SS(B2) -0.7146 n=31488
+Price  b1       MAE 0.0978 RMSE 0.1296 nMAE  20.27% SS(B2) -1.1582 n=31488
+Price  b2       MAE 0.0453 RMSE 0.0622 nMAE   9.39% SS(B2) +0.0000 n=31488
+Price  ridge    MAE 0.0506 RMSE 0.0729 nMAE  10.48% SS(B2) -0.1159 n=31488
+    Plausibility screen: soft load 0, soft price 1, clipped FCM load 0, price 0, FFNN 0, LSTM 0
+
+[3] Per-horizon DM (HLN, HAC lag h-1, t(T-1)); negative = HTSK more accurate
+PV     fcm_vs_b1      sq  HTSK better 23 | other better  0 | n.s.  1 (Holm); unadj 23/ 0; pooled DM  -9.687 p 1.767e-21
+PV     fcm_vs_b1      abs HTSK better 23 | other better  0 | n.s.  1 (Holm); unadj 23/ 0; pooled DM -10.999 p 5.601e-27
+PV     fcm_vs_b2      sq  HTSK better  2 | other better  0 | n.s. 22 (Holm); unadj  2/ 0; pooled DM  -0.945 p 0.3449
+PV     fcm_vs_b2      abs HTSK better  1 | other better  0 | n.s. 23 (Holm); unadj  2/ 0; pooled DM  -0.174 p 0.8616
+PV     fcm_vs_ffnn    sq  HTSK better  0 | other better  0 | n.s. 24 (Holm); unadj  0/15; pooled DM  +2.597 p 0.009516
+PV     fcm_vs_ffnn    abs HTSK better  0 | other better  0 | n.s. 24 (Holm); unadj  1/ 0; pooled DM  -0.433 p 0.6648
+PV     fcm_vs_lstm    sq  HTSK better  1 | other better  0 | n.s. 23 (Holm); unadj  2/ 0; pooled DM  -0.261 p 0.7941
+PV     fcm_vs_lstm    abs HTSK better  6 | other better  0 | n.s. 18 (Holm); unadj 20/ 0; pooled DM  -3.162 p 0.001605
+PV     fcm_vs_ridge   sq  HTSK better  1 | other better  0 | n.s. 23 (Holm); unadj  1/ 0; pooled DM  +0.883 p 0.3777
+PV     fcm_vs_ridge   abs HTSK better  1 | other better  0 | n.s. 23 (Holm); unadj  1/ 0; pooled DM  -0.888 p 0.3748
+Load   fcm_vs_b1      sq  HTSK better 23 | other better  0 | n.s.  1 (Holm); unadj 23/ 0; pooled DM -33.168 p 1.133e-175
+Load   fcm_vs_b1      abs HTSK better 23 | other better  0 | n.s.  1 (Holm); unadj 23/ 0; pooled DM -45.350 p 7.488e-271
+Load   fcm_vs_b2      sq  HTSK better  6 | other better  0 | n.s. 18 (Holm); unadj  8/ 0; pooled DM  -2.737 p 0.006285
+Load   fcm_vs_b2      abs HTSK better  5 | other better  0 | n.s. 19 (Holm); unadj  6/ 0; pooled DM  -1.942 p 0.0523
+Load   fcm_vs_ffnn    sq  HTSK better  5 | other better  0 | n.s. 19 (Holm); unadj 12/ 0; pooled DM  -1.728 p 0.08421
+Load   fcm_vs_ffnn    abs HTSK better  6 | other better  0 | n.s. 18 (Holm); unadj 12/ 0; pooled DM  -3.195 p 0.00143
+Load   fcm_vs_lstm    sq  HTSK better  6 | other better  0 | n.s. 18 (Holm); unadj  6/ 0; pooled DM  -1.282 p 0.2001
+Load   fcm_vs_lstm    abs HTSK better  6 | other better  0 | n.s. 18 (Holm); unadj  6/ 0; pooled DM  -3.253 p 0.00117
+Load   fcm_vs_ridge   sq  HTSK better  0 | other better  0 | n.s. 24 (Holm); unadj  0/ 1; pooled DM  +0.895 p 0.3712
+Load   fcm_vs_ridge   abs HTSK better  0 | other better  1 | n.s. 23 (Holm); unadj  0/ 3; pooled DM  +0.913 p 0.3614
+Price  fcm_vs_b1      sq  HTSK better 23 | other better  1 | n.s.  0 (Holm); unadj 23/ 1; pooled DM -10.479 p 9.912e-25
+Price  fcm_vs_b1      abs HTSK better 23 | other better  1 | n.s.  0 (Holm); unadj 23/ 1; pooled DM -15.098 p 1.311e-47
+Price  fcm_vs_b2      sq  HTSK better  3 | other better  0 | n.s. 21 (Holm); unadj  3/ 8; pooled DM  +1.897 p 0.05802
+Price  fcm_vs_b2      abs HTSK better  3 | other better  0 | n.s. 21 (Holm); unadj  3/ 7; pooled DM  +1.397 p 0.1626
+Price  fcm_vs_ffnn    sq  HTSK better 10 | other better  0 | n.s. 14 (Holm); unadj 12/ 0; pooled DM  -1.507 p 0.1322
+Price  fcm_vs_ffnn    abs HTSK better 11 | other better  0 | n.s. 13 (Holm); unadj 16/ 0; pooled DM  -5.730 p 1.241e-08
+Price  fcm_vs_lstm    sq  HTSK better 21 | other better  0 | n.s.  3 (Holm); unadj 21/ 0; pooled DM  -4.941 p 8.793e-07
+Price  fcm_vs_lstm    abs HTSK better 24 | other better  0 | n.s.  0 (Holm); unadj 24/ 0; pooled DM  -7.230 p 8.186e-13
+Price  fcm_vs_ridge   sq  HTSK better  3 | other better  1 | n.s. 20 (Holm); unadj 11/ 1; pooled DM  -0.405 p 0.6852
+Price  fcm_vs_ridge   abs HTSK better  2 | other better  2 | n.s. 20 (Holm); unadj  6/ 3; pooled DM  -0.939 p 0.3481
+
+[4] Multi-day forecast accuracy (55 days)
+PV     fcm          MAE 0.1269 +/- 0.0648 [0.0520, 0.4094] RMSE 0.2385 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+PV     ffnn         MAE 0.1312 +/- 0.0627 [0.0491, 0.3509] RMSE 0.2327 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+PV     lstm         MAE 0.1449 +/- 0.0690 [0.0678, 0.3550] RMSE 0.2476 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+PV     b2           MAE 0.1282 +/- 0.0774 [0.0094, 0.2883] RMSE 0.2465 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+PV     ridge        MAE 0.1323 +/- 0.0535 [0.0548, 0.2948] RMSE 0.2421 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+PV     fcm_vs_ffnn  MAE NaN +/- NaN [NaN, NaN] RMSE NaN | FCM better 28 days, impr 3.34%, Wilcoxon p 0.7093, t p 0.412
+PV     fcm_vs_lstm  MAE NaN +/- NaN [NaN, NaN] RMSE NaN | FCM better 32 days, impr 12.44%, Wilcoxon p 0.05884, t p 0.02085
+PV     fcm_vs_b2    MAE NaN +/- NaN [NaN, NaN] RMSE NaN | FCM better 26 days, impr 1.04%, Wilcoxon p 0.8439, t p 0.8859
+PV     fcm_vs_ridge MAE NaN +/- NaN [NaN, NaN] RMSE NaN | FCM better 34 days, impr 4.14%, Wilcoxon p 0.1707, t p 0.35
+Load   fcm          MAE 0.1175 +/- 0.0544 [0.0479, 0.3479] RMSE 0.1455 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+Load   ffnn         MAE 0.1483 +/- 0.0715 [0.0557, 0.4708] RMSE 0.1784 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+Load   lstm         MAE 0.1396 +/- 0.0476 [0.0627, 0.3248] RMSE 0.1704 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+Load   b2           MAE 0.1434 +/- 0.0825 [0.0393, 0.3593] RMSE 0.1734 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+Load   ridge        MAE 0.1274 +/- 0.0594 [0.0488, 0.3563] RMSE 0.1558 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+Load   fcm_vs_ffnn  MAE NaN +/- NaN [NaN, NaN] RMSE NaN | FCM better 39 days, impr 20.75%, Wilcoxon p 3.821e-05, t p 2.208e-05
+Load   fcm_vs_lstm  MAE NaN +/- NaN [NaN, NaN] RMSE NaN | FCM better 40 days, impr 15.81%, Wilcoxon p 0.0005652, t p 0.0002359
+Load   fcm_vs_b2    MAE NaN +/- NaN [NaN, NaN] RMSE NaN | FCM better 29 days, impr 18.04%, Wilcoxon p 0.02726, t p 0.008743
+Load   fcm_vs_ridge MAE NaN +/- NaN [NaN, NaN] RMSE NaN | FCM better 30 days, impr 7.70%, Wilcoxon p 0.2633, t p 0.1235
+Price  fcm          MAE 0.0537 +/- 0.0388 [0.0158, 0.2424] RMSE 0.0641 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+Price  ffnn         MAE 0.0605 +/- 0.0395 [0.0232, 0.2764] RMSE 0.0728 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+Price  lstm         MAE 0.0796 +/- 0.0516 [0.0222, 0.2820] RMSE 0.0954 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+Price  b2           MAE 0.0454 +/- 0.0307 [0.0084, 0.1732] RMSE 0.0533 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+Price  ridge        MAE 0.0571 +/- 0.0386 [0.0172, 0.2328] RMSE 0.0693 | FCM better NaN days, impr NaN%, Wilcoxon p NaN, t p NaN
+Price  fcm_vs_ffnn  MAE NaN +/- NaN [NaN, NaN] RMSE NaN | FCM better 39 days, impr 11.26%, Wilcoxon p 0.002976, t p 0.007337
+Price  fcm_vs_lstm  MAE NaN +/- NaN [NaN, NaN] RMSE NaN | FCM better 50 days, impr 32.57%, Wilcoxon p 1.187e-08, t p 1.733e-09
+Price  fcm_vs_b2    MAE NaN +/- NaN [NaN, NaN] RMSE NaN | FCM better 19 days, impr -18.21%, Wilcoxon p 0.05141, t p 0.05438
+Price  fcm_vs_ridge MAE NaN +/- NaN [NaN, NaN] RMSE NaN | FCM better 31 days, impr 5.94%, Wilcoxon p 0.1437, t p 0.1213
+    Price enhancement: disabled in this run (raw = enhanced)
+    validation (train-only models) fcm   raw NaN -> enhanced NaN (V1 rule NaN)
+    test windows                   fcm   raw 0.0489 -> enhanced 0.0489 (V1 rule NaN)
+    test windows                   ffnn  raw 0.0571 -> enhanced 0.0571 (V1 rule NaN)
+    test windows                   lstm  raw 0.0777 -> enhanced 0.0777 (V1 rule NaN)
+    test days (mean)               fcm   raw 0.0537 -> enhanced 0.0537 (V1 rule NaN)
+    test days (mean)               ffnn  raw 0.0605 -> enhanced 0.0605 (V1 rule NaN)
+    test days (mean)               lstm  raw 0.0796 -> enhanced 0.0796 (V1 rule NaN)
+
+[5] Representative day 2012-11-07 (N = 20 runs)
+    S1  deterministic J 43.2924 +/- NaN | monetary 43.2924 | ex-post 48.3244 | CV NaN% | p NaN
+    S2  PSO           J 43.1028 +/- 0.0015 | monetary 42.9547 | ex-post 48.1440 | CV 0.00% | p NaN
+    S2  DE            J 43.1120 +/- 0.0029 | monetary 42.9648 | ex-post 48.1159 | CV 0.01% | p 9.569e-05
+    S3  PSO           J 42.5193 +/- 0.1947 | monetary 42.4037 | ex-post 47.8952 | CV 0.46% | p NaN
+    S3  DE            J 43.2244 +/- 0.1793 | monetary 43.1432 | ex-post 48.5793 | CV 0.41% | p 9.569e-05
+    S3 vs S2 PSO paired    J NaN +/- NaN | monetary NaN | ex-post NaN | CV NaN% | p 9.569e-05
+    Savings vs S1 (monetary): S2 0.78%, S3 PSO 2.05%; ex post: S2 0.37%, S3 0.89%
+    V2G 2.51 +/- 0.00 kWh, S3 peak 5.88 +/- 0.46 kW (S1 6.35 kW), EV final SoC min 0.700
+    NFE per run S3: PSO 62671, DE 62498; pre-polish mean PSO 42.5276, DE 43.4397
+    Same date in the multi-day set (independent seeds, N=10): S3 PSO J 42.5345 vs 42.5193 here
+
+[6] Multi-day dispatch (55 days; savings = mean of daily % vs S1 of the same basis)
+    S1                             J 41.635 +/- 6.281 | mon 41.635 +/- 6.281 | ex-post 45.113 +/- 9.227 | sav J NaN% mon NaN +/- NaN% ex NaN +/- NaN% | n=55
+    S2 PSO                         J 41.515 +/- 6.211 | mon 41.438 +/- 6.169 | ex-post 44.955 +/- 9.139 | sav J 0.27% mon 0.45 +/- 0.28% ex 0.32 +/- 0.25% | n=55
+    S3 PSO                         J 41.102 +/- 6.043 | mon 41.004 +/- 6.026 | ex-post 44.676 +/- 9.088 | sav J 1.23% mon 1.46 +/- 0.78% ex 0.94 +/- 0.56% | n=55
+    S3 DE (dither)                 J 41.693 +/- 6.219 | mon 41.599 +/- 6.217 | ex-post 45.287 +/- 9.347 | sav J -0.16% mon 0.07 +/- 0.73% ex -0.36 +/- 0.77% | n=55
+    S3 DE (standard)               J 41.271 +/- 6.139 | mon 41.188 +/- 6.136 | ex-post 44.885 +/- 9.264 | sav J 0.85% mon 1.05 +/- 0.75% ex 0.54 +/- 0.73% | n=55
+    S3a no-V2G PSO                 J 41.509 +/- 6.198 | mon 41.432 +/- 6.157 | ex-post 44.953 +/- 9.138 | sav J 0.28% mon 0.46 +/- 0.30% ex 0.33 +/- 0.25% | n=55
+    S3 repair-off PSO (repaired)   J 41.474 +/- 6.584 | mon 41.190 +/- 6.079 | ex-post 44.757 +/- 9.100 | sav J 0.43% mon 1.02 +/- 0.47% ex 0.77 +/- 0.31% | n=55
+    Oracle S2 PSO                  J 44.958 +/- 9.140 | mon 44.872 +/- 9.095 | ex-post 44.872 +/- 9.095 | sav J NaN% mon NaN +/- NaN% ex 0.50 +/- 0.27% | n=55
+    Oracle S3 PSO                  J 44.517 +/- 9.027 | mon 44.413 +/- 9.008 | ex-post 44.413 +/- 9.008 | sav J NaN% mon NaN +/- NaN% ex 1.52 +/- 0.55% | n=55
+    Persistence S2 PSO             J 44.531 +/- 8.667 | mon 44.446 +/- 8.623 | ex-post 44.914 +/- 9.111 | sav J NaN% mon NaN +/- NaN% ex 0.41 +/- 0.25% | n=55
+    Persistence S3 PSO             J 44.088 +/- 8.560 | mon 43.984 +/- 8.542 | ex-post 44.578 +/- 9.050 | sav J NaN% mon NaN +/- NaN% ex 1.16 +/- 0.67% | n=55
+    Ridge S2 PSO                   J 40.813 +/- 6.486 | mon 40.791 +/- 6.482 | ex-post 45.025 +/- 9.202 | sav J NaN% mon NaN +/- NaN% ex 0.19 +/- 0.06% | n=55
+    Ridge S3 PSO                   J 40.653 +/- 6.509 | mon 40.574 +/- 6.502 | ex-post 44.712 +/- 9.082 | sav J NaN% mon NaN +/- NaN% ex 0.86 +/- 0.35% | n=55
+    Demand-charge part of S3 monetary saving: 0.210 of 0.630 $/day (33.3%); days with DC saving > total: 8/55
+    S3 vs S2 across days (monetary): Wilcoxon p 1.272e-10, t p 1.558e-17; days S3 < S2: 54/55; per-day p<0.05 (J): 47/55
+    Oracle headroom 0.6996 $/day; share captured: HTSK 62.4%, persistence 76.5%
+    HTSK-driven S3         ex-post 44.676 +/- 9.088 | regret 0.2631 | Wilcoxon p vs HTSK NaN | t p NaN
+    Persistence-driven S3  ex-post 44.578 +/- 9.050 | regret 0.1647 | Wilcoxon p vs HTSK 0.001391 | t p 0.004951
+    Ridge-driven S3        ex-post 44.712 +/- 9.082 | regret 0.2994 | Wilcoxon p vs HTSK 0.05663 | t p 0.2761
+    Oracle S3              ex-post 44.413 +/- 9.008 | regret 0.0000 | Wilcoxon p vs HTSK NaN | t p NaN
+
+[7] PSO vs DE, S3 (equal evaluation budget)
+    PSO vs DE (dither)       PSO lower 54/55 days; per-day sig PSO 52 / DE 0; gap 0.591; Wilcoxon p 1.2e-10, t p 1.1e-22 (J); 1.2e-10, 8.98e-22 (monetary); NFE 62689/62358; polish 0.009/0.203
+    PSO vs DE (standard)     PSO lower 43/55 days; per-day sig PSO 30 / DE 2; gap 0.169; Wilcoxon p 9.72e-07, t p 1.5e-08 (J); 8.92e-07, 1.08e-08 (monetary); NFE 62689/62367; polish 0.009/0.084
+
+[8] Ablations
+    V2G value: S3a - S3 (monetary, ex ante)                    0.4280 +/- 0.2442 | 54 | Wilcoxon p 1.272e-10 | t p 2.923e-18
+    V2G value: S3a - S3 (monetary, ex post)                    0.2768 +/- 0.1950 | 52 | Wilcoxon p 5.208e-10 | t p 1.06e-14
+    Smart charging value: S2 - S3a (monetary, ex ante)         0.0058 +/- 0.0271 | 28 | Wilcoxon p 0.5325 | t p 0.1204
+    Repair off - on (repaired monetary, ex ante)               0.1856 +/- 0.1980 | 48 | Wilcoxon p 4.164e-08 | t p 4.926e-09
+    Repair off: runs whose raw schedule violates SoC bounds    0.0000 +/- NaN | 550 | Wilcoxon p NaN | t p NaN
+    Repair off: mean objective J (penalised)                   41.4742 +/- 6.5841 | NaN | Wilcoxon p NaN | t p NaN
+
+[9] Payback (BESS capex $2000; 55 November-December days annualised x365)
+    BESS-only (S1-S2), ex post [primary]               $0.1574/day -> 34.81 yr
+    BESS-only (S1-S2), ex ante                         $0.1967/day -> 27.86 yr
+    Combined (S1-S3), ex post [attribution caveat]     $0.4366/day -> 12.55 yr
+    Combined (S1-S3), ex ante [attribution caveat]     $0.6304/day -> 8.69 yr
+    EV/V2G scheduling (S2-S3), ex post [no capital]    $0.2792/day -> NaN yr
+
+[10] Demand-charge sweep (PSO, 5 runs/day)
+    rho 0.000 $/kW-day (0.0 /kW-mo): S1 38.49 S2 38.28 S3 37.86 | ex-post 41.95 41.78 41.50 | sav 1.56% / 1.06% | peak red -11.3% | payback 31.25 / 11.99 yr
+    rho 0.500 $/kW-day (15.0 /kW-mo): S1 41.63 S2 41.44 S3 40.99 | ex-post 45.11 44.95 44.67 | sav 1.50% / 0.95% | peak red 6.8% | payback 34.71 / 12.46 yr
+    rho 0.667 $/kW-day (20.0 /kW-mo): S1 42.68 S2 42.47 S3 41.93 | ex-post 46.17 46.00 45.64 | sav 1.74% / 1.14% | peak red 10.2% | payback 32.99 / 10.37 yr
+    rho 1.708 $/kW-day (51.2 /kW-mo): S1 49.24 S2 48.87 S3 47.03 | ex-post 52.75 52.44 51.06 | sav 4.56% / 3.33% | peak red 22.6% | payback 17.99 / 3.25 yr
+    rho 2.500 $/kW-day (75.0 /kW-mo): S1 54.23 S2 53.64 S3 50.33 | ex-post 57.75 57.25 54.70 | sav 7.29% / 5.48% | peak red 28.0% | payback 11.02 / 1.80 yr
+    rho 5.000 $/kW-day (150.0 /kW-mo): S1 69.97 S2 68.68 S3 60.40 | ex-post 73.54 72.40 66.04 | sav 13.83% / 10.50% | peak red 33.4% | payback 4.80 / 0.73 yr
+
+[11] EV/V2G/peaks (mean of runs per day, then across days)
+    EV charge 18.16 +/- 0.12 kWh, discharge 2.47 +/- 0.05, V2G 2.47 +/- 0.05 kWh; runs with V2G < 2 kWh: 1 of 550
+    Lowest final EV SoC of any run: 0.7000; peak 6.30 +/- 0.15 -> 5.88 +/- 0.35 kW (6.70% +/- 4.59%)
+    Realised (ex-post) peak: 6.32 +/- 0.16 -> 5.95 +/- 0.33 kW (5.77% +/- 4.24%); forecast-based figures above
+    Plausibility screen on test days: soft load 0, soft price 0, clipped load 0, price 0, FFNN 0, LSTM 0
+
+Done. Outputs in analysis_V3

@@ -1,0 +1,8 @@
+Set,Model,MAE_raw,MAE_enhanced,MAE_V1_rule
+"validation (train-only models)","fcm",,,
+"test windows","fcm",0.04887952205,0.04887952205,
+"test windows","ffnn",0.0570883615,0.0570883615,
+"test windows","lstm",0.07767213881,0.07767209886,
+"test days (mean)","fcm",0.05366715074,0.05366715074,
+"test days (mean)","ffnn",0.06047691691,0.06047691691,
+"test days (mean)","lstm",0.07958423932,0.07958423932,
